@@ -3,7 +3,7 @@ import type { weather } from "../types/weather";
 
 
 
-export async function getweather(city:string): promise<weather>{
+export async function getweather(city:string): Promise<weather>{
     const geoResponse= await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(city)}&count=10&language=en&format=json`);
     if(!geoResponse.ok){
         throw new Error("unable to find");
